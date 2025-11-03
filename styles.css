@@ -92,20 +92,39 @@ section {
 	}
 }
 
+@media (min-width: 500px) and (max-width: 1200px) {
+	.landing__name {
+		font-size: clamp(4.5rem, 9vw, 7rem);
+	}
+}
+
 @media (min-width: 500px) and (max-width: 800px) {
 	.landing__name--first {
-		left: 32vw;
+		left: 38vw;
 		top: 32vh;
 	}
 
 	.landing__name--last {
 		left: auto;
-		right: 32vw;
+		right: 38vw;
 		top: 38vh;
 	}
 }
 
-@media (min-width: 800px) {
+@media (min-width: 800px) and (max-width: 1200px) {
+	.landing__name--first {
+		left: 32vw;
+		top: 28vh;
+	}
+
+	.landing__name--last {
+		left: auto;
+		right: 32vw;
+		top: 34vh;
+	}
+}
+
+@media (min-width: 1201px) {
 	.landing__name--first {
 		left: 43vw;
 		top: 25vh;
@@ -118,58 +137,52 @@ section {
 	}
 }
 
+:root {
+	--letter-base-delay: 1s;
+}
+
 .letter {
 	display: inline-block;
 	opacity: 0;
-	transform: translateX(var(--start-offset, 0));
-	animation: nameFade var(--name-fade-duration) ease-out forwards;
-	animation-delay: calc(var(--name-fade-delay) + var(--letter-delay, 0s));
+	animation: letterFade 0.8s ease-out forwards;
+	animation-delay: calc(var(--letter-base-delay, 0s) + var(--letter-delay, 0s));
 }
 
 .letter--a {
-	--start-offset: 0;
 	--letter-delay: 0s;
 }
 
 .letter--l {
-	--start-offset: -40px;
 	--letter-delay: 0.1s;
 }
 
 .letter--v {
-	--start-offset: -60px;
 	--letter-delay: 0.2s;
 }
 
 .letter--i {
-	--start-offset: -80px;
 	--letter-delay: 0.3s;
 }
 
 .letter--n {
-	--start-offset: -100px;
-	--letter-delay: 0.4s;
+	--letter-delay: 0.45s;
 }
 
 .letter--x {
-	--start-offset: 60px;
-	--letter-delay: 0.5s;
+	--letter-delay: 0.8s;
 }
 
 .letter--u {
-	--start-offset: 40px;
-	--letter-delay: 0.6s;
+	--letter-delay: 0.95s;
 }
 
-@keyframes nameFade {
-	0% {
+@keyframes letterFade {
+	from {
 		opacity: 0;
-		transform: translateX(var(--start-offset));
 	}
 
-	100% {
+	to {
 		opacity: 1;
-		transform: translateX(0);
 	}
 }
 
@@ -191,15 +204,10 @@ section {
 }
 
 .about__inner h1 {
-	font-size: clamp(48px, 8vw, 70px);
+	font-size: clamp(3.25rem, 6vw, 5.5rem);
 	font-weight: 400;
-	margin: 0 0 15vh;
+	margin: 0 0 clamp(1.2rem, 4vh, 2.5rem);
 	line-height: 0.9;
-	opacity: 0;
-	position: relative;
-	animation: moveUp var(--move-up-duration) cubic-bezier(0.22, 0.61, 0.36, 1)
-		forwards;
-	animation-delay: var(--move-up-delay);
 }
 
 .about__inner h3 {
@@ -207,35 +215,18 @@ section {
 	font-weight: 400;
 	color: var(--secondary-color);
 	margin: 0 0 2.5rem;
-	opacity: 0;
-	animation: fadeIn 0.6s ease-out forwards;
-	animation-delay: calc(var(--move-up-delay) + 1.8s);
 }
-
 .about__inner hr {
 	height: 1px;
 	border: none;
 	background: #333;
-	margin: 3rem 0;
-	opacity: 0;
-	animation: fadeIn 0.6s ease-out forwards;
-	animation-delay: calc(var(--move-up-delay) + 2s);
+	margin: clamp(0.75rem, 2.4vh, 1.3rem) 0;
 }
 
 .about__inner p {
 	font-size: clamp(18px, 2.2vw, 23px);
 	line-height: 1.5;
 	margin: 0 0 1.5rem;
-	opacity: 0;
-	animation: fadeIn 0.6s ease-out forwards;
-}
-
-.about__inner p:nth-of-type(1) {
-	animation-delay: calc(var(--move-up-delay) + 2.2s);
-}
-
-.about__inner p:nth-of-type(2) {
-	animation-delay: calc(var(--move-up-delay) + 2.4s);
 }
 
 .experience {
@@ -254,12 +245,12 @@ section {
 }
 
 
-.js .links {
+.js .fade-in-on-view {
   opacity: 0;
   transition: opacity 0.8s ease-out;
 }
 
-.js .links.is-visible {
+.js .fade-in-on-view.is-visible {
   opacity: 1;
 }
 
@@ -272,15 +263,15 @@ section {
 .links h1 {
 	font-size: clamp(48px, 8vw, 70px);
 	font-weight: 400;
-	margin: 0 0 3rem;
+	margin: 0 0 clamp(0.75rem, 1.8vh, 1.2rem);
 }
 
 .links__list {
 	list-style: none;
-	padding: 0;
+	padding: 0 0 0 2.25rem;
 	margin: 0;
 	display: grid;
-	gap: 1.75rem;
+	gap: 0.75rem;
 }
 
 .links__list a {
